@@ -1,0 +1,39 @@
+class Reference
+{
+    string _book;
+    int _chapter;
+    int _verse;
+    int _endVerse;
+
+    public Reference(string book, int chapter, int verse)
+    {
+        _book = book;
+        _chapter = chapter; 
+        _verse = verse;
+        _endVerse = 0;
+
+    }
+    public Reference(string book, int chapter, int verse, int endVerse)
+    {
+        _book = book;
+        _chapter = chapter; 
+        _verse = verse;
+        _endVerse = endVerse;
+
+    }
+
+    public string GetReference()
+    {
+        string text = "";
+        if (_endVerse == 0)
+        {
+        text = ($"{_book} {_chapter}:{_verse} ");
+
+        }
+        else
+        {
+        text = ($"{_book} {_chapter}:{_verse}-{_endVerse}");     
+        }
+        return text;
+    }
+}

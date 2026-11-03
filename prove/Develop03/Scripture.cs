@@ -1,40 +1,28 @@
 class Scripture
 {
-    private List<Word> _words;
-
-    // TODO add scripture reference 
-    public Scripture (string bookName, int chapter, int verse, string text)
+    private Reference _reference;
+    private List<Word> _text;
+    public Scripture(Reference reference, string text)
     {
-        
-    }
+        _reference = reference; 
+        _text = new List<Word>();
 
-    public Scripture (string bookName, int chapter, int startVerse, int endVerse, string text)
-    {
-        //TODO 
-        _words = ConvertToWordList(text);
-    }
-
-    public void ShowScripture()
-    {
-        foreach(Word word in _words)
+        string[] textArray = text.Split(' ');
+        foreach (string i in textArray)
         {
-            word.Display();
+            Word word = new Word(i);
+            _text.Add(word);
         }
     }
-
-    // TODO add constructor for sciptureReference
-
-    //*********************************************************
-    private List<Word> ConvertToWordList(string text)
+    public string GetScripture()
     {
-        List<Word> tempWordList = new List<Word>();
-        string[] tempWords = text.Split(' ');
-        foreach(string w in tempWords)
-        {
-            Word tempWord = new Word(w);
-            tempWordList.Add(tempWord);
+        string displayText = _reference.GetReference();
 
+        foreach (Word i in _text)
+        {
+            displayText += i.GetWord() + " ";
         }
-        return tempWordList;
+        return displayText;
     }
+
 }
