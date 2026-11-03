@@ -26,13 +26,13 @@ public void SetUpper(int upper)
     }
 public void SetLower(int lower)
     {
-        if(lower != 0)
+        if (lower == 0)
         {
-            _lower = lower;
+            lower = 1;
         }
         else
         {
-            lower = 1;
+            _lower = lower;
         }
     }
 public double GetLower()
@@ -41,16 +41,16 @@ public double GetLower()
     }
 public double GetUpper()
     {
-        return _;
+        return _upper;
     }
 public string GetFraction()
     {
-        string fraction = ($"{GetLower()}/{GetUpper()}");
+        string fraction = ($"{GetUpper()}/{GetLower()}");
         return fraction;
     }
 public double GetDecimal()
     {
-        double dec = _upper/_lower;
+        double dec = (double)_upper/_lower;
         return dec;
     }
 }
