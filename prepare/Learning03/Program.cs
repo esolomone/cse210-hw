@@ -4,30 +4,22 @@ class Program
 {
     static void Main(string[] args)
     {
-        Random randomNum = new Random();
-        int magicNumber = randomNum.Next(1,100);
-        int guess = -1;
-        do
+        Fraction f1 = new Fraction();
+        Random randomNumber = new Random();
+        for(int i=1; i <= 20; i++)
         {
-        Console.Write("What is your magic number? ");
-        string user_guess = Console.ReadLine();
-        guess = int.Parse(user_guess);
-        if(guess > magicNumber)
-            {
-                Console.Write("Lower, ");
-            }
-        else if(guess < magicNumber)
-            {
-                Console.Write("Higher, ");
-            };
 
-        
-        }while(guess != magicNumber);
+            int upper = randomNumber.Next(1,11);
+            int lower = randomNumber.Next(1,11);
+            f1.SetUpper(upper);
+            f1.SetLower(lower);
+
+
+            Console.WriteLine($"Fraction {i}: string: {f1.GetFraction()} decimal: {f1.GetDecimal()}");
+            
+        }
 
 
 
-
-
-        Console.WriteLine("You guessed it!");
     }
 }
