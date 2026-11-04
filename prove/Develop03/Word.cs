@@ -29,5 +29,9 @@ class Word
             return _word;
         }
     }
+    public bool IsHidden()
+    {
+        return _hidden;
+    }
 
 }
