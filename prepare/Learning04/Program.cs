@@ -13,10 +13,10 @@ class Program
         Console.WriteLine(MA1.GetSummary());
         Console.WriteLine(MA1.GetHomeworkList());
 
-        WritingAssignment WA1 = new WritingAssignment("Alvin Chipmunk", "Essay", "The Lego, The Quidditch, and the Wario");
+        WritingAssignment WA1 = new WritingAssignment("Alvin Chipmunk", "Creative Writing 101", "The Lego, The Quidditch, and the Wario");
         Console.WriteLine(WA1.GetSummary());
         Console.WriteLine(WA1.GetWritingInformation());
-        
+
 
 
     }
