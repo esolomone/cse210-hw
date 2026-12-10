@@ -1,1 +1,3 @@
-SimpleGoal:Read Scriptures for a week straight,Like it says,0,True
+60
+SimpleGoal:walk to texas,walk to texas,3003003,False
+EternalGoal:Read Scriptures Daily,daily scriptures study,30

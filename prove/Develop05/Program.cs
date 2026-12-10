@@ -37,25 +37,38 @@ class Program
                     Console.Write("Select type: ");
                     int choice2 = int.Parse(Console.ReadLine());
                     Console.Clear();
+
                     Console.Write("What is the name of your goal? ");
                     string name = Console.ReadLine();
                     Console.Write("What is the description of your goal? ");
                     string description = Console.ReadLine();
                     Console.Write("How many points is your goal worth? ");
                     int points = int.Parse(Console.ReadLine());
-                    if(choice2 == 1)
+
+                    if (choice2 == 1)
                     {
                         SimpleGoal newGoal = new SimpleGoal(name, description, points);
                         goals.Add(newGoal);
                     }
-                    else if(choice2 == 2)
+                    else if (choice2 == 2)
                     {
-                        
+                        Console.Write("How many times does this goal need to be accomplished for a bonus? ");
+                        int target = int.Parse(Console.ReadLine());
+                        Console.Write("What is the bonus for accomplishing it that many times? ");
+                        int bonus = int.Parse(Console.ReadLine());
+
+                        ChecklistGoal newGoal = new ChecklistGoal(name, description, points, target, bonus);
+                        goals.Add(newGoal);
                     }
+                    else if (choice2 == 3)
+                    {
+                        EternalGoal newGoal = new EternalGoal(name, description, points);
+                        goals.Add(newGoal);
+                    }
+
                     string end = "Your goal was added!";
                     Console.CursorVisible = false;
                     foreach (char letter in end)
-
                     {
                         Console.Write(letter);
                         Thread.Sleep(50);
@@ -63,6 +76,7 @@ class Program
                     Thread.Sleep(750);
                     Console.CursorVisible = true;
                     break;
+
                 case 2:
                     foreach (Goal item in goals)
                     {
@@ -76,6 +90,7 @@ class Program
 
                     using (StreamWriter outputFile = new StreamWriter(filename))
                     {
+                        outputFile.WriteLine(score);
                         foreach (Goal item in goals)
                         {
                             outputFile.WriteLine(item.SaveGoal());
@@ -98,6 +113,8 @@ class Program
 
                         using (StreamReader reader = new StreamReader("goals.txt"))
                         {
+                            score = int.Parse(reader.ReadLine());
+
                             string line;
                             while ((line = reader.ReadLine()) != null)
                             {
@@ -110,17 +127,17 @@ class Program
                                     if (bool.Parse(values[3])) g.RecordEvent();
                                     goals.Add(g);
                                 }
-                                // else if (parts[0] == "EternalGoal")
-                                // {
-                                //     goals.Add(new EternalGoal(values[0], values[1], int.Parse(values[2])));
-                                // }
-                                // else if (parts[0] == "ChecklistGoal")
-                                // {
-                                //     goals.Add(new ChecklistGoal(
-                                //         values[0], values[1], int.Parse(values[2]),
-                                //         int.Parse(values[3]), int.Parse(values[4]), int.Parse(values[5])
-                                //     ));
-                                // }
+                                else if (parts[0] == "EternalGoal")
+                                {
+                                    goals.Add(new EternalGoal(values[0], values[1], int.Parse(values[2])));
+                                }
+                                else if (parts[0] == "ChecklistGoal")
+                                {
+                                    goals.Add(new ChecklistGoal(
+                                        values[0], values[1], int.Parse(values[2]),
+                                        int.Parse(values[3]), int.Parse(values[4]), int.Parse(values[5])
+                                    ));
+                                }
                             }
                         }
                         string end4 = "Goals Loaded from file!";
