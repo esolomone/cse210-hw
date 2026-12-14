@@ -4,6 +4,9 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello FinalProject World!");
+        BudgetManager BM = new BudgetManager();
+        BM.Run();
+
+
     }
 }
