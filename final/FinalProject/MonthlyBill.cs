@@ -17,9 +17,10 @@ public class MonthlyBill : Transaction
         Console.Write("Charge date (MM/DD): ");
         _billDate = Console.ReadLine();
     }
-        public override void Display()
+    public override void Display()
     {
-        Console.WriteLine($"{_date}|{_category}|{_name}|{_amount}|{_description}|Bill date: {_billDate}");
+        Console.WriteLine($"{_date,-12} | {_category,-15} | {_name,-18} | {_amount,10:C} | {_description} (Bill: {_billDate})");
     }
+
 
 }

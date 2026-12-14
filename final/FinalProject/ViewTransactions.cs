@@ -53,7 +53,7 @@
                 Console.WriteLine("6. Fixed expense");
                 int choice2 = int.Parse(Console.ReadLine());
                 List<string> type = new List<string>();
-                type = ["Misc", "Food/Household", "Fuel/Car Maintenance", "Entertainment", "Subcription", "Monthly Bill"];
+                type = ["Misc", "Food/Household", "Fuel/Car", "Entertainment", "Subscription", "Monthly Bill"];
                 Console.Clear();
                 DisplayCategory(type[choice2 -1]);
                 Console.WriteLine("Press 'enter' to continue");

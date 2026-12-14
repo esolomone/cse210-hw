@@ -5,8 +5,9 @@ public void AddTransaction()
     {
         Console.Clear();
         Console.WriteLine("What type of transaction?");
-        Console.WriteLine("1. Add expense");
-        Console.WriteLine("2. Add income");
+        Console.WriteLine("1. Add Expense");
+        Console.WriteLine("2. Add Income");
+        Console.WriteLine("3. Cancel");
         int choice = int.Parse(Console.ReadLine());
         switch(choice)
         {
@@ -15,13 +16,15 @@ public void AddTransaction()
                 Console.WriteLine("Which type of expense?");
                 Console.WriteLine("1. Misc");
                 Console.WriteLine("2. Food/Household");
-                Console.WriteLine("3. Fule/Car Maintenance");
+                Console.WriteLine("3. Fuel/Car Maintenance");
                 Console.WriteLine("4. Entertainment");
-                Console.WriteLine("2. Subscription");
-                Console.WriteLine("3. Fixed expense");
+                Console.WriteLine("5. Subscription");
+                Console.WriteLine("6. Monthly Bill");
+                Console.WriteLine("7. Cancel");
                 int choice2 = int.Parse(Console.ReadLine());
                 List<string> type = new List<string>();
-                type = ["Misc", "Food/Household", "Fuel/Car Maintenance", "Entertainment", "Subcription", "Monthly Bill"];                switch (choice2)
+                type = ["Misc", "Food/Household", "Fuel/Car", "Entertainment", "Subscription", "Monthly Bill"];                
+                switch (choice2)
                 {
                     case >= 1 and <= 4: 
                         Console.Clear();
@@ -40,11 +43,17 @@ public void AddTransaction()
                     _transactions.Add(new MonthlyBill(type[choice2-1]));
                     Animate(type[choice2-1]);
                     break;
+                    case 7:
+                        break;
+                    default:
+                        break;
                 }
 
                 break;
             case 2:
-                // _transactions.Add(new Income());
+                _transactions.Add(new Income("Income"));
+                break;
+            default:
                 break;
 
         }

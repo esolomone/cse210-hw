@@ -38,8 +38,9 @@ public class Transaction
     }
     public virtual void Display()
     {
-        Console.WriteLine($"{_date}|{_category}|{_name}|${_amount}|{_description}");
+        Console.WriteLine($"{_date,-12} | {_category,-15} | {_name,-18} | {_amount,10:C} | {_description}");
     }
+
     public virtual decimal amountBalance(decimal _amount)
     {
         decimal newAmount = -1 * _amount;

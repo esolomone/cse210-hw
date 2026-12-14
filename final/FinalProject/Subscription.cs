@@ -34,7 +34,8 @@ public class Subscription : MonthlyBill
     }
     public override void Display()
     {
-        Console.WriteLine($"{_date}|{_category}|{_name}|{_amount}|{_description}|Bill date: {_billDate}|Auto Renew: {_autoRenew}");
+        Console.WriteLine($"{_date,-12} | {_category,-15} | {_name,-18} | {_amount,10:C} | {_description} (Bill: {_billDate}, Auto-Renew: {(_autoRenew ? "Yes" : "No")})");
     }
+
 
 }
