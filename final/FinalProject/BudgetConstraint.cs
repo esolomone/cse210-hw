@@ -4,8 +4,6 @@ using System.Collections.Generic;
 public class BudgetConstraint
 {
     private Dictionary<string, decimal> _categoryLimits;
-
-    // Constructor initializes your exact 6 preset categories at $0
     public BudgetConstraint()
     {
         _categoryLimits = new Dictionary<string, decimal>
@@ -18,8 +16,6 @@ public class BudgetConstraint
             { "Monthly Bill", 0m }
         };
     }
-
-    // Prompts you to set or update all 6 categories in a row
     public void EditAllLimits()
     {
         Console.Clear();
@@ -41,8 +37,6 @@ public class BudgetConstraint
 
         Console.WriteLine("\nAll budget limits updated!");
     }
-
-    // Calculates total spent for one category
 public decimal CalculateSpent(string category, List<Transaction> transactions)
     {
         decimal total = 0;
@@ -57,8 +51,6 @@ public decimal CalculateSpent(string category, List<Transaction> transactions)
 
         return total;
     }
-
-    // Displays all 6 categories with spent vs. limit status
     public void DisplayAllStatuses(List<Transaction> transactions)
     {
         foreach (var pair in _categoryLimits)
@@ -86,8 +78,6 @@ public decimal CalculateSpent(string category, List<Transaction> transactions)
             }
         }
     }
-
-    // Helper for saving/loading limits
     public Dictionary<string, decimal> GetLimits()
     {
         return _categoryLimits;

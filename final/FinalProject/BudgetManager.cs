@@ -81,13 +81,13 @@ private BudgetConstraint _budgetConstraints = new BudgetConstraint();
     {
         using (StreamWriter outputFile = new StreamWriter("budget.txt"))
         {
-            // 1. Save all 6 budget limits
+
             foreach (var pair in _budgetConstraints.GetLimits())
             {
                 outputFile.WriteLine($"Limit|{pair.Key}|{pair.Value}");
             }
 
-            // 2. Save all transactions
+
             foreach (Transaction entry in _transactions)
             {
                 outputFile.WriteLine(entry.GetString());

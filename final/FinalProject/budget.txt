@@ -1,9 +1,8 @@
 Limit|Misc|50
-Limit|Food/Household|50
-Limit|Fuel/Car|50
+Limit|Food/Household|500
+Limit|Fuel/Car|120
 Limit|Entertainment|50
-Limit|Subscription|50
-Limit|Monthly Bill|50
-Transaction|12/14/2026|Food/Household|2|20000|2
-Transaction|12/14/2026|Fuel/Car|5|20220|2
-Transaction|12/14/2026|Income|61|2000|1
+Limit|Subscription|100
+Limit|Monthly Bill|1000
+Transaction|12/14/2026|Food/Household|Papa Murphy's|23.23|pizza
+Transaction|12/14/2026|Income|1700.00|17000|Megan be high roller fraileys wife
