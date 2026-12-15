@@ -41,7 +41,7 @@ public class Transaction
         Console.WriteLine($"{_date,-12} | {_category,-15} | {_name,-18} | {_amount,10:C} | {_description}");
     }
 
-    public virtual decimal amountBalance(decimal _amount)
+    public virtual decimal amountBalance()
     {
         decimal newAmount = -1 * _amount;
         return newAmount;
@@ -53,6 +53,10 @@ public class Transaction
     public string GetDate()
     {
         return _date;
+    }
+    public virtual string GetString()
+    {
+        return $"Transaction|{_date}|{_category}|{_name}|{_amount}|{_description}";
     }
 
 

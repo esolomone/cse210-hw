@@ -1,7 +1,8 @@
 public class BudgetManager
 {
 private List<Transaction> _transactions = new List<Transaction>();
-public void AddTransaction()
+private BudgetConstraint _budgetConstraints = new BudgetConstraint();
+    public void AddTransaction()
     {
         Console.Clear();
         Console.WriteLine("What type of transaction?");
@@ -60,11 +61,11 @@ public void AddTransaction()
 
 
     }
-public void SortByDate()
+    public void SortByDate()
     {
     _transactions.Sort((a, b) => DateTime.Parse(b.GetDate()).CompareTo(DateTime.Parse(a.GetDate())));
     }
-public void Animate(string word)
+    public void Animate(string word)
     {
         Console.Clear();
         Console.CursorVisible = false;
@@ -76,10 +77,79 @@ public void Animate(string word)
         Thread.Sleep(200);
         Console.CursorVisible = true; 
     }
+    public void SaveBudget()
+    {
+        using (StreamWriter outputFile = new StreamWriter("budget.txt"))
+        {
+            // 1. Save all 6 budget limits
+            foreach (var pair in _budgetConstraints.GetLimits())
+            {
+                outputFile.WriteLine($"Limit|{pair.Key}|{pair.Value}");
+            }
+
+            // 2. Save all transactions
+            foreach (Transaction entry in _transactions)
+            {
+                outputFile.WriteLine(entry.GetString());
+            }
+        }
+
+
+        Animate("Budget Saved!");
+    }
+
+public void LoadBudget()
+    {
+        if (!File.Exists("budget.txt"))
+        {
+            Animate("No save file found.");
+            return;
+        }
+
+        _transactions.Clear();
+        string[] lines = File.ReadAllLines("budget.txt");
+
+        foreach (string line in lines)
+        {
+            string[] parts = line.Split("|");
+            string type = parts[0];
+
+            if (type == "Limit")
+            {
+                _budgetConstraints.SetLimit(parts[1], decimal.Parse(parts[2]));
+            }
+            else if (type == "Income")
+            {
+                _transactions.Add(new Income(parts[1], parts[2], parts[3], decimal.Parse(parts[4]), parts[5]));
+            }
+            else if (type == "MonthlyBill")
+            {
+                _transactions.Add(new MonthlyBill(parts[1], parts[2], parts[3], decimal.Parse(parts[4]), parts[5], parts[6]));
+            }
+            else if (type == "Subscription")
+            {
+                _transactions.Add(new Subscription(parts[1], parts[2], parts[3], decimal.Parse(parts[4]), parts[5], parts[6], bool.Parse(parts[7])));
+            }
+            else if (type == "Transaction")
+            {
+                if (parts[2] == "Income")
+                {
+                    _transactions.Add(new Income(parts[1], parts[2], parts[3], decimal.Parse(parts[4]), parts[5]));
+                }
+                else
+                {
+                    _transactions.Add(new Transaction(parts[1], parts[2], parts[3], decimal.Parse(parts[4]), parts[5]));
+                }
+            }
+        }
+
+        SortByDate();
+        Animate("Budget Loaded!");
+    }
 public void Run()
     {
         int choice = 0;
-        while(choice != 6)
+        while(choice != 7)
         {
             Console.Clear();
             Console.WriteLine("Monthly Budget");
@@ -89,6 +159,7 @@ public void Run()
             Console.WriteLine("4. Edit Monthly Budget");
             Console.WriteLine("5. Save Budget");
             Console.WriteLine("6. Load Budget");
+            Console.WriteLine("7. Quit");
             Console.Write("Select an option: ");
             choice = int.Parse(Console.ReadLine());
             switch (choice)
@@ -103,9 +174,26 @@ public void Run()
                     
                     break;
                 case 3: 
-                    // BudgetReport report = new BudgetReport(_transactions);
-                    // report.DisplaySummary();
+                    BudgetReport report = new BudgetReport(_transactions, _budgetConstraints);
+                    report.DisplayReport();
                     break;
+
+                case 4:
+                    _budgetConstraints.EditAllLimits();
+                    break;
+                case 5:
+                    SaveBudget();
+                    break;
+                case 6:
+
+                    LoadBudget();
+                    break;
+                default:
+                        break;
+
+                
+                
+                
 
 
                 

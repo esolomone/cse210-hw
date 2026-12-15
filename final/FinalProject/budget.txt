@@ -1,0 +1,9 @@
+Limit|Misc|50
+Limit|Food/Household|50
+Limit|Fuel/Car|50
+Limit|Entertainment|50
+Limit|Subscription|50
+Limit|Monthly Bill|50
+Transaction|12/14/2026|Food/Household|2|20000|2
+Transaction|12/14/2026|Fuel/Car|5|20220|2
+Transaction|12/14/2026|Income|61|2000|1

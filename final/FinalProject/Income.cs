@@ -7,7 +7,7 @@ public class Income : Transaction
     public Income(string category):base("Income")
     {   
     }
-    public override decimal amountBalance(decimal _amount)
+    public override decimal amountBalance()
     {
         decimal newAmount = _amount;
         return newAmount;

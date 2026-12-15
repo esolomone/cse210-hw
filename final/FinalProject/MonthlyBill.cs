@@ -4,7 +4,7 @@ public class MonthlyBill : Transaction
     public MonthlyBill(string date, string category, string name, decimal amount, string description, string billDate) : base(date, category, name, amount, description)
     {
         _billDate = billDate;
-        _category = "Bill";
+        _category = category;
     }
     public MonthlyBill(string category):base(category)
     {
@@ -20,6 +20,10 @@ public class MonthlyBill : Transaction
     public override void Display()
     {
         Console.WriteLine($"{_date,-12} | {_category,-15} | {_name,-18} | {_amount,10:C} | {_description} (Bill: {_billDate})");
+    }
+    public override string GetString()
+    {
+        return $"MonthlyBill|{_date}|{_category}|{_name}|{_amount}|{_description}|{_billDate}";
     }
 
 
